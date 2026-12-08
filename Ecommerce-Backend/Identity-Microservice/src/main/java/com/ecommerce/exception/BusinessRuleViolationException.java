@@ -1,4 +1,8 @@
 package com.ecommerce.exception;
 
-public class c {
+public class BusinessRuleViolationException extends RuntimeException {
+
+    public BusinessRuleViolationException(String message) {
+        super(message);
+    }
 }

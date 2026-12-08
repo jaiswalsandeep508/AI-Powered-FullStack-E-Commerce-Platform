@@ -1,4 +1,7 @@
 package com.ecommerce.model.enums;
 
-public class RoleType {
+public enum RoleType {
+    ADMIN,
+    CUSTOMER,
+    SELLER
 }

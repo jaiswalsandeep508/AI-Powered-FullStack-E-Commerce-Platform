@@ -1,4 +1,10 @@
 package com.ecommerce.service;
 
-public class Seller {
+import com.ecommerce.dto.request.RegisterRequest;
+import com.ecommerce.dto.response.UserResponse;
+
+public interface SellerService {
+
+    UserResponse registerSeller(RegisterRequest request);
+
 }

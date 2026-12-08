@@ -1,4 +1,7 @@
 package com.ecommerce.model.enums;
 
-public class AdressType {
+public enum AddressType {
+    HOME,
+    WORK,
+    OTHER
 }
