@@ -45,7 +45,8 @@ public class SecurityConfig {
                                 "/api/v1/sellers/register",
                                 "/api/v1/admins/register",
                                 "/api/v1/auth/**",
-                                "/h2-console/**"
+                                "/h2-console/**",
+                                "/actuator/health"
                         ).permitAll()
 
                         // Admin-only endpoints
