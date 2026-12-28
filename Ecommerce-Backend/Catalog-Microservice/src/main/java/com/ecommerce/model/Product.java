@@ -1,13 +1,19 @@
 package com.ecommerce.model;
 
-import lombok.*;
-import org.springframework.data.annotation.Id;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.annotation.Version;
 import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.annotation.Id;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.HashSet;
-import java.util.Set;
 
 @Document(collection = "products")
 @Getter
@@ -28,8 +34,7 @@ public class Product {
 
     private BigDecimal price;
 
-    @Builder.Default
-    private BigDecimal discount = BigDecimal.ZERO;
+    private BigDecimal discount;
 
     private BigDecimal specialPrice;
 
@@ -39,26 +44,23 @@ public class Product {
 
     private Long sellerId;
 
-    @Builder.Default
-    private Double averageRating = 0.0;
+    private Double averageRating;
 
-    @Builder.Default
-    private Integer reviewCount = 0;
+    private Integer reviewCount;
 
     @Builder.Default
     private Boolean active = true;
 
-    @Builder.Default
-    private Set<Long> imageIds = new HashSet<>();
-
-    @Builder.Default
-    private Set<Long> reviewIds = new HashSet<>();
-
-    private LocalDateTime createdAt;
-
-    private LocalDateTime updatedAt;
-
     private Long createdBy;
 
     private Long updatedBy;
+
+    @CreatedDate
+    private LocalDateTime createdAt;
+
+    @LastModifiedDate
+    private LocalDateTime updatedAt;
+
+    @Version
+    private Long version;
 }

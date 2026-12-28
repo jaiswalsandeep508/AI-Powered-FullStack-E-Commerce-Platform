@@ -1,10 +1,14 @@
 package com.ecommerce.dto.response;
 
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.Set;
+import java.util.List;
 
 @Getter
 @Setter
@@ -39,7 +43,11 @@ public class ProductResponse {
 
     private Boolean active;
 
-    private Set<Long> imageIds;
+    private List<ProductImageResponse> images;
+
+    private Long createdBy;
+
+    private Long updatedBy;
 
     private LocalDateTime createdAt;
 

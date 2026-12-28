@@ -3,8 +3,12 @@ package com.ecommerce.dto.request;
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Positive;
-import jakarta.validation.constraints.Size;
-import lombok.*;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 
@@ -15,24 +19,22 @@ import java.math.BigDecimal;
 @Builder
 public class ProductFilterRequest {
 
-    @Size(max = 150, message = "Keyword cannot exceed 150 characters.")
     private String keyword;
 
-    @Positive(message = "Category ID must be greater than 0.")
+    @Positive(message = "Category ID must be positive")
     private Long categoryId;
 
-    @Positive(message = "Brand ID must be greater than 0.")
+    @Positive(message = "Brand ID must be positive")
     private Long brandId;
 
-    @DecimalMin(value = "0.0", message = "Minimum price cannot be negative.")
+    @DecimalMin(value = "0.00", message = "Minimum price cannot be negative")
     private BigDecimal minPrice;
 
-    @DecimalMin(value = "0.0", message = "Maximum price cannot be negative.")
+    @DecimalMin(value = "0.00", message = "Maximum price cannot be negative")
     private BigDecimal maxPrice;
 
-
-    @DecimalMin(value = "0.0", message = "Minimum rating cannot be negative.")
-    @DecimalMax(value = "5.0", message = "Minimum rating cannot exceed 5.")
+    @DecimalMin(value = "1.00", message = "Minimum rating must be at least 1")
+    @DecimalMax(value = "5.00", message = "Minimum rating cannot exceed 5")
     private Double minimumRating;
 
     private Boolean active;

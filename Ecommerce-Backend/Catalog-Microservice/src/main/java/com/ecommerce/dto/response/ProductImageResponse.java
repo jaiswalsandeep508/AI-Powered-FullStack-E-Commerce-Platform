@@ -1,8 +1,10 @@
 package com.ecommerce.dto.response;
 
-import lombok.*;
-
-import java.time.LocalDateTime;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Getter
 @Setter
@@ -13,15 +15,9 @@ public class ProductImageResponse {
 
     private Long productImageId;
 
-    private Long productId;
-
     private String imageUrl;
 
     private Integer displayOrder;
 
     private Boolean primaryImage;
-
-    private LocalDateTime createdAt;
-
-    private LocalDateTime updatedAt;
 }
