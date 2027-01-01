@@ -1,0 +1,15 @@
+spring:
+  mongodb:
+    uri: mongodb://${CATALOG_MONGO_HOST:catalog-mongodb}:${CATALOG_MONGO_PORT:27017}/${CATALOG_MONGO_DATABASE:catalog_db}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://eureka-server:8761/eureka/}
+    register-with-eureka: ${EUREKA_CLIENT_REGISTER_WITH_EUREKA:true}
+    fetch-registry: ${EUREKA_CLIENT_FETCH_REGISTRY:true}
+
+  instance:
+    prefer-ip-address: false
+    hostname: ${EUREKA_INSTANCE_HOSTNAME:catalog-service}
+    instance-id: ${spring.application.name}:${server.port}
